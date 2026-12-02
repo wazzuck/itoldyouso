@@ -127,9 +127,12 @@ The figures show zero until a successful sale is made.
 9. **Create modifier set, option set or discount** — creates a new
    group. *Seen (buttons).*
 
-**Clean-up needed:** the modifier list still holds "(Example) Toppings",
-and the option sets still hold the sample "Color" and "Size" sets. The
-checklist already asks for the toppings set to be deleted.
+**Clean-up status:** `(Example) Toppings` was deleted on 27 November 2026.
+The library holds **189 items** (+ 34 variants = 223 Comma-Separated
+Values (CSV) rows) across **22 categories** (`01 Light & Sweet` to
+`22 Beers`), **20 active modifier sets** and **3 discounts** (`10%`,
+`20%`, `50%`). Option sets still hold the sample `Color` and `Size`
+sets.
 
 ---
 
@@ -170,9 +173,10 @@ The Tools screen is a menu. Each entry opens its own feature.
 4. **Roles** — the permission sets a member can have. *Seen (tab).*
 5. **Edit team member** — changes a member's role. *Seen (panel).*
 
-On 19 November 2026 the only member is the account owner, as
-Administrator. The six staff e-mail addresses are still needed (see the
-checklist). Each staff member needs their own address to be invited.
+On 27 November 2026, on the active account `EGI'S BRUNCH LIMITED`
+(`M8ZXCMPQ`), all six staff members (`egi`, `zina`, `laura`, `yian`,
+`luan` and `yusuf` `@itoldyouso.tech`) have accepted their invitations
+and show as **Active** Cashiers alongside the account owner.
 
 ---
 
@@ -197,9 +201,10 @@ on 19 November 2026 (except **Log out**, which was not tapped).
 
 ### 10.1 Account and security
 
-1. **Account header** — shows the account name (`Migena Lika`) and merchant
-   code (`MW82CKEA`). Display header only; tapping it does not open a
-   submenu. *Seen.*
+1. **Account header** — shows the account name (`EGI'S BRUNCH LIMITED` /
+   `Egzon Qelia`) and merchant code (`M8ZXCMPQ`, migrated from `MW82CKEA`
+   on 27 November 2026). Display header only; tapping it does not open
+   a submenu. *Seen.*
 2. **24/7 priority support** — opens the Priority Support web view. *Seen.*
 3. **Inbox** — messages from SumUp with an unread badge (`1` on 19 November
    2026). Lists account alerts including "ID verification needed", mobile
@@ -244,11 +249,10 @@ on 19 November 2026 (except **Log out**, which was not tapped).
 11. **Multiple orders** *(New)* — *Seen.*
     - **Accept multiple orders** toggle (*on*): open, park and manage
       orders before taking payment (running tabs or multiple tables).
-    - **Floor plan** toggle (*off*): create and manage a restaurant floor
-      plan and place orders on tables.
-    - **Sync orders across devices — Sync this device** toggle (*off* on
-      this device): view and edit open orders on synced devices in real
-      time.
+    - **Floor plan** toggle (*on*, configured 27 November 2026):
+      **Indoors** (tables 1–12) and **Outdoors** (tables 13–18).
+    - **Sync orders across devices — Sync this device** toggle (*on*):
+      view and edit open orders on synced devices in real time.
 12. **Courses** *(New)* — shows a notice that courses work best with
     multiple orders and order tickets turned on, **Use courses** to hold
     or fire kitchen courses separately, and a **How courses work** guide
@@ -299,8 +303,8 @@ on 19 November 2026 (except **Log out**, which was not tapped).
 
 ### 10.10 Accessories
 
-21. **Printer settings** — **Use printer** toggle (*off* on this device):
-    enables printed customer receipts and cash drawer management. *Seen.*
+21. **Printer settings** — **Use printer** toggle (*on*): enables printed
+    customer receipts and cash drawer management. *Seen.*
 22. **Barcode scanner** — **Use barcode scanner** toggle (*on*), connected
     device status (`ChromeOS Keyboard`, Universal Serial Bus (USB),
     `Ready`), **Switch scanner** button and top-right **Info** icon.
@@ -319,7 +323,7 @@ on 19 November 2026 (except **Log out**, which was not tapped).
       (each shows `Resolution time: 1 min`).
     - **Account and app details**: **Legal documentation**, **Delete my
       SumUp profile**, and device diagnostics with a **Copy app details**
-      button (`Merchant ID: MW82CKEA`, `System Version: Android 13`,
+      button (`Merchant ID: M8ZXCMPQ`, `System Version: Android 13`,
       `SumUp Business: 2.193.0`).
 
 ### 10.12 For SumUp fans, privacy, legal and log out

@@ -1478,9 +1478,15 @@ descriptor:
    client should confirm the wording the first time she sees a
    statement, and SumUp may review the change.
 
-The save reported "Business profile updated". The dashboard header
-still reads "Greens Kitchen MW82CKEA", as expected, because that
-comes from the registered name.
+The save reported "Business profile updated". The old dashboard header
+read "Greens Kitchen MW82CKEA", because that came from the registered
+name. On 27 November 2026 the account was migrated to the new legal
+entity `EGI'S BRUNCH LIMITED` (`M8ZXCMPQ`), with all 189 items (+ 34
+variants = 223 CSV rows), 22 categories, 20 modifier sets, 3 discounts
+(`10%`, `20%`, `50%`), Indoors/Outdoors floor plan (tables 1–18), and
+6 Active Cashier logins (`egi`, `zina`, `laura`, `yian`, `luan`,
+`yusuf` `@itoldyouso.tech`) live, and Wi-Fi contention resolved via a
+USB-C Ethernet + Power Delivery (PD) dongle.
 
 **Still empty:** e-mail, website and receipt footer in the same
 form, and the logo under `Brand & image → Branding`. The Address tab

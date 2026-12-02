@@ -25,7 +25,8 @@ Invariants relied upon:
     3. Wi-Fi stays configured as the fallback throughout.
 
 Prepared by Neville Bryce, IToldYouSo Computing.
-Date: 25 November 2026. Status: to do.
+Date: 27 November 2026. Status: Wi-Fi issue resolved with USB-C
+Ethernet + Power Delivery (PD) dongle.
 -->
 
 # Under-counter power and wired network for the register
@@ -302,6 +303,11 @@ The job is finished when:
    may otherwise have no answer to give;
 4. one live sale has been taken in a busy period over the wired
    connection, with the date recorded.
+
+**Update (27 November 2026):** The Wi-Fi contention issue on the SumUp
+POS Lite has been resolved using a Universal Serial Bus Type-C (USB-C)
+Ethernet and Power Delivery (PD) dongle. Keep Wi-Fi configured as the
+fallback in case the wired link is ever unplugged.
 
 ## 10. Risks and open questions
 

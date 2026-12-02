@@ -483,9 +483,10 @@ def engineer_tasks_html() -> str:
             keeps losing connection, a payment fails because of the
             network, or a printer stops responding mid-service. Tell the
             owner what you found.</div>
-          <p class="owner-task-apart"><strong>Status:</strong> to do, on
-            site. The owner should ring Neville about any dropout they
-            see.</p>
+          <p class="owner-task-apart"><strong>Status:</strong> Wi-Fi issue
+            resolved on 27 November 2026 using a Universal Serial Bus Type-C
+            (USB-C) Ethernet + Power Delivery (PD) dongle. Keep Wi-Fi
+            configured as a fallback and ring Neville on any dropout.</p>
         </section>
         <section class="engineer-task-card">
           <div class="engineer-task-card-head">
@@ -632,11 +633,12 @@ def engineer_tasks_html() -> str:
             port, or if the brick will not charge the register through
             the longer cable. Leave the Wi-Fi on and the register
             trading.</div>
-          <p class="owner-task-apart"><strong>Status:</strong> to do.
-            It waits on three parts being ordered. The full note, with
-            the reason each part is chosen, the one-cable alternative
-            and the test plan, is NETWORK_SETUP.md in the job file.
-            The owner does not need to do this task.</p>
+          <p class="owner-task-apart"><strong>Status:</strong> Wi-Fi
+            contention resolved on 27 November 2026 via USB-C Ethernet +
+            Power Delivery (PD) dongle. Only under-counter cable routing and
+            labelling remain if not yet tidied under the counter. The full
+            note is NETWORK_SETUP.md in the job file. The owner does not need
+            to do this task.</p>
         </section>
         </div>
       </section>"""
