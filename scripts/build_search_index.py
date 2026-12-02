@@ -35,7 +35,7 @@ Invariants relied upon:
        travel inside each index, so each query tower only has to share
        the maths, not the tables.
     2. Every service card in index.html has an href and an <h3> title.
-    3. The seven pages listed in MIGENA_PAGES exist, and any section
+    3. The eight pages listed in MIGENA_PAGES exist, and any section
        that should be jumpable to carries an id attribute.
 
 Usage:
@@ -61,7 +61,7 @@ OUTPUT_JS = REPO_ROOT / "assets" / "search-index.js"
 MIGENA_DIR = REPO_ROOT / "migena"
 MIGENA_OUTPUT = MIGENA_DIR / "search-index.js"
 
-# The seven official document pages, in portal order, with the name
+# The eight official document pages, in portal order, with the name
 # shown beside every search result from that page. Consumed by
 # read_migena_docs(). The hidden documents (questionnaire, handbook,
 # cheat sheet) were removed at the client's request and are absent
@@ -74,6 +74,7 @@ MIGENA_PAGES = [
     ("till.html", "Till Procedures & Features"),
     ("till-procedures.html", "Till Procedures"),
     ("till-features.html", "Till Feature Reference"),
+    ("money-withdrawal.html", "Money Withdrawal Guide"),
 ]
 
 # How many characters of a section are kept as the visible snippet
@@ -476,7 +477,7 @@ def split_sections(content: str) -> List[Tuple[str, str]]:
 
 
 def read_migena_docs() -> List[Dict[str, object]]:
-    """Read the seven official document pages into search records.
+    """Read the eight official document pages into search records.
 
     One record is produced per section (or per document when a page
     has no sections), so a search result can link straight to the

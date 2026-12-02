@@ -5,7 +5,7 @@ FILE: scripts/build_offline_doc.py
 Purpose:
     Generates migena/offline.html: one self-contained copy of the
     Migena client documentation for a phone with no connection. It
-    holds all seven official documents, the documentation search (box,
+    holds all eight official documents, the documentation search (box,
     styles, query tower and document tower all inlined) and the User
     Passwords page built from migena/sumup_password.txt.
 
@@ -93,7 +93,7 @@ def rewrite_content(content: str, stem: str) -> str:
         anchors, and links to index.html or offline.html turned into
         the header or the passwords article.
     """
-    # Step 1: prefix this document's own ids so sections from seven
+    # Step 1: prefix this document's own ids so sections from eight
     # documents can coexist in one file without colliding.
     content = re.sub(r'id="([^"]+)"', f'id="{stem}-\\1"', content)
 
@@ -206,7 +206,7 @@ def build() -> str:
 
     Returns:
         The complete offline document as one HTML string: styles,
-        header, contents list, the seven documents, the passwords
+        header, contents list, the eight documents, the passwords
         page, the footer and the inlined search pair.
     """
     # Step 1: shared styles. portal.css carries the portal look and
@@ -378,7 +378,7 @@ def build() -> str:
     <div class="header-top">
       <div class="header-titles">
         <h1>EGGI'S &mdash; Till Documentation (Offline Copy)</h1>
-        <div class="subtitle">All seven guides, the documentation
+        <div class="subtitle">All eight guides, the documentation
         search and the User Passwords page in one file &bull; opens
         with no connection</div>
       </div>

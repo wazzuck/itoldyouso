@@ -864,15 +864,15 @@ def check_migena_portal() -> List[str]:
     """Check the Migena portal pages, their search and the offline copy.
 
     Verifies that:
-      1. the three generated portal pages are in step with
+      1. the four generated portal pages are in step with
          scripts/split_portal.py;
       2. the offline copy is in step with scripts/build_offline_doc.py;
-      3. all seven official document pages (and the offline copy)
+      3. all eight official document pages (and the offline copy)
          carry the search box, its stylesheet and both search scripts;
       4. index.html is a landing page with three buttons and no longer
          holds the three documents removed at the client's request;
       5. documentation.html shows the four owner task cards, the seven
-         cards owned by Neville and the five embedded guides, with no
+         cards owned by Neville and the six embedded guides, with no
          duplicate ids, and is password gated;
       6. the offline copy contains the User Passwords page.
 
@@ -936,7 +936,7 @@ def check_migena_portal() -> List[str]:
                           f"{gone}")
 
     # 4. The Documentation page shows the four owner task cards, the seven
-    #    cards owned by Neville and the five embedded guides, each anchor
+    #    cards owned by Neville and the six embedded guides, each anchor
     #    once with no duplicates, and is password gated.
     hub = REPO_ROOT / "migena" / "documentation.html"
     if not hub.is_file():
@@ -964,10 +964,11 @@ def check_migena_portal() -> List[str]:
         if 'href="offline.html"' not in hub_text:
             errors.append("migena/documentation.html is missing the "
                           "offline copy link")
-        # The five guides are embedded, so each anchor appears once and
+        # The six guides are embedded, so each anchor appears once and
         # the guide pages are no longer linked from the hub.
         for anchor in ('doc-admin', 'doc-management', 'doc-till',
-                       'doc-till-procedures', 'doc-till-features'):
+                       'doc-till-procedures', 'doc-till-features',
+                       'doc-money-withdrawal'):
             if hub_text.count(f'id="{anchor}"') != 1:
                 errors.append(
                     "migena/documentation.html must embed "

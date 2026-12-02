@@ -332,6 +332,31 @@ installation.
   `scripts/verify_site.py` checks the file exists. Legal and
   patent check found no risk: first-party copy with nominative
   use of SumUp screen labels and public help-page links.
+- **Money Withdrawal guide as a portal page**: the guide is now a
+  website page, not only a file. `migena/index.html` gains the
+  `doc-money-withdrawal` article (DOCUMENT 7), and
+  `scripts/split_portal.py` writes `migena/money-withdrawal.html`
+  from it — password gate, portal styling and the documentation
+  search box included, exactly like `admin.html`. The Documentation
+  hub embeds it as the sixth guide (before the two printable
+  sheets), and Neville task 6's card now links straight to it. The
+  page is listed in `MIGENA_PAGES`, so `migena/search-index.js` and
+  the offline copy (`migena/offline.html`, "All eight guides") pick
+  it up automatically, and `scripts/verify_site.py` now checks
+  eight document pages, four generated portal pages and six
+  embedded guides. `document_article()` in
+  `scripts/split_portal.py` now skips a generated page that does
+  not exist yet, so a first run can bootstrap a new page without
+  crashing. The portal version is bumped to 1.2 (December 2026) on
+  index.html and the two hand-maintained guide pages. The client's
+  downloaded copy `EGGIs-Till-Documentation.html` stays the
+  27 November snapshot and is not regenerated. Mobile check: the
+  new page and the hub were measured at a 390-pixel viewport with
+  device emulation — the gate reveals, nine sections render, there
+  is no horizontal overflow, and the task-6 card link resolves to
+  the embedded guide. Legal and patent check found no risk:
+  first-party copy with nominative use of SumUp screen labels and
+  public help-page links.
 
 ---
 

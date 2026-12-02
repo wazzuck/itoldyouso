@@ -18,16 +18,16 @@ What the script does:
    form and the password curtain keep working exactly as they did.
    Every document page also receives the documentation search box, the
    link to its stylesheet (doc-search.css) and the two search scripts,
-   so all seven official document pages share one search.
+   so all eight official document pages share one search.
 3. Rewrites links that pointed at a section of the portal so they point
    at the standalone page instead. On the Documentation page they point
    at the matching anchor in the embedded copy instead.
 4. Writes documentation.html, the Documentation hub. It is password
-   gated like every other page and embeds all five guides: the Admin,
-   Management and Till articles, and the two printable Till sheets. The
-   hub reads the guide sources at build time, so it cannot drift from
-   them. It has no search box, because the search sits on the guide
-   pages themselves.
+   gated like every other page and embeds all six guides: the Admin,
+   Management, Till and Money Withdrawal articles, and the two
+   printable Till sheets. The hub reads the guide sources at build
+   time, so it cannot drift from them. It has no search box, because
+   the search sits on the guide pages themselves.
 
 Run:
     python3 scripts/split_portal.py          # regenerate
@@ -49,6 +49,8 @@ DOCS = [
      "Service Contract &amp; Scope of Work"),
     ("hb-pricing", "pricing.html", "Pricing &amp; Commercial Terms"),
     ("doc-admin", "admin.html", "Administration Guide"),
+    ("doc-money-withdrawal", "money-withdrawal.html",
+     "Money Withdrawal Guide"),
 ]
 
 # The Documentation hub: the page the main page's Documentation link
@@ -68,9 +70,9 @@ ANCHOR_LINKS = {
     "href=\"#hb-pricing\"": "href=\"pricing.html\"",
 }
 
-# The Documentation page embeds all five guides, so its links point at
+# The Documentation page embeds all six guides, so its links point at
 # an anchor on its own page instead of opening the standalone file.
-# The five anchors are the ids of the three articles and the two
+# The six anchors are the ids of the four articles and the two
 # sheets; contract.html and pricing.html are not embedded, so the
 # links that reach them are left alone.
 HUB_LINKS = {
@@ -79,6 +81,7 @@ HUB_LINKS = {
     "href=\"till.html\"": "href=\"#doc-till\"",
     "href=\"till-procedures.html\"": "href=\"#doc-till-procedures\"",
     "href=\"till-features.html\"": "href=\"#doc-till-features\"",
+    "href=\"money-withdrawal.html\"": "href=\"#doc-money-withdrawal\"",
 }
 
 # The printable sheets keep their own files, but the hub reads them from
@@ -582,7 +585,10 @@ def engineer_tasks_html() -> str:
             2 December 2026, and the owner still needs to decide which
             method to use. The full walkthrough, from finding the
             money to the first bank transfer once verification
-            clears, is MONEY_WITHDRAWAL.md in the job file.</p>
+            clears, is the <a
+            href="#doc-money-withdrawal">Money Withdrawal
+            guide</a> further down this page; the same text is
+            MONEY_WITHDRAWAL.md in the job file.</p>
         </section>
         <section class="engineer-task-card">
           <div class="engineer-task-card-head">
@@ -806,10 +812,12 @@ def scope_css(css: str, scope: str) -> str:
 def document_article(src: str, doc_id: str) -> str:
     """Return one guide article from its source file.
 
-    The Admin article lives in the portal source, so the same block
-    feeds admin.html and the copy embedded on the Documentation page.
-    The Management and Till guides are hand-maintained pages of their
-    own, so this falls back to reading them.
+    The Admin and Money Withdrawal articles live in the portal
+    source, so the same blocks feed admin.html and
+    money-withdrawal.html and the copies embedded on the
+    Documentation page. The Management and Till guides are
+    hand-maintained pages of their own, so this falls back to
+    reading them.
 
     Args:
         src: the full text of migena/index.html.
@@ -824,9 +832,15 @@ def document_article(src: str, doc_id: str) -> str:
     """
     if f'<article id="{doc_id}"' not in src:
         for name, output, _title in DOCS:
-            if output.endswith(".html") and f'<article id="{doc_id}"' \
-                    in (ROOT / output).read_text(encoding="utf-8"):
-                src = (ROOT / output).read_text(encoding="utf-8")
+            path = ROOT / output
+            # A generated page may not exist yet on a first run (for
+            # example money-withdrawal.html before this script has
+            # written it), so a missing file is skipped: the article
+            # cannot be inside a file that does not exist.
+            if output.endswith(".html") and path.is_file() and \
+                    f'<article id="{doc_id}"' \
+                    in path.read_text(encoding="utf-8"):
+                src = path.read_text(encoding="utf-8")
                 break
         else:
             page = re.sub(r"[^a-z0-9]+", "-", doc_id).strip("-")
@@ -846,23 +860,24 @@ def document_article(src: str, doc_id: str) -> str:
 
 
 def guides_html(src: str) -> tuple:
-    """Return the five guides for the Documentation page.
+    """Return the six guides for the Documentation page.
 
-    The page embeds the Admin, Management and Till articles, and the two
-    printable Till sheets, so the reader no longer has to leave the page
-    to read any of them.
+    The page embeds the Admin, Management, Till and Money Withdrawal
+    articles, and the two printable Till sheets, so the reader no
+    longer has to leave the page to read any of them.
 
     Args:
         src: the full text of migena/index.html.
 
     Returns:
-        A tuple of (markup, styles). The markup is the five guide
+        A tuple of (markup, styles). The markup is the six guide
         sections; the styles are the two sheets' stylesheets, scoped so
         they cannot restyle the rest of the page, wrapped in a style
         element ready for the page head.
     """
     sections = []
-    for anchor in ("doc-admin", "doc-management", "doc-till"):
+    for anchor in ("doc-admin", "doc-management", "doc-till",
+                   "doc-money-withdrawal"):
         # The source article already opens with
         # <article id="..." class="doc-article">, so it is appended as
         # it stands. Wrapping it in a second article element would give
@@ -893,7 +908,7 @@ def guides_html(src: str) -> tuple:
     # sections above, so each link is turned into the matching anchor.
     for old, new in HUB_LINKS.items():
         markup = markup.replace(old, new)
-    # Count every id the five sections carry, so a guide that reuses an
+    # Count every id the six sections carry, so a guide that reuses an
     # id already present fails the build instead of linking to the
     # wrong section in the browser.
     ids: dict = {}
@@ -914,7 +929,7 @@ def hub_body(src: str) -> str:
 
     Returns:
         The offline download banner first, then the owner task cards,
-        then the cards owned by Neville, then the five embedded guides.
+        then the cards owned by Neville, then the six embedded guides.
         The owner grabs the phone copy, does the tasks, then reads the
         guides on the same page.
     """
@@ -1031,7 +1046,7 @@ def build() -> dict:
                           gate, footer, script)
 
     # 5. The Documentation hub, reached from the main page. It embeds
-    #    all five guides, so it reads their sources here and carries the
+    #    all six guides, so it reads their sources here and carries the
     #    sheets' styles in its own head.
     _, extra_head = guides_html(src)
     out[HUB_FILE] = shell(HUB_TITLE, hub_body(src), "&larr; Main page",
