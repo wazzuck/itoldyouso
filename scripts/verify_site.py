@@ -955,6 +955,9 @@ def check_migena_portal() -> List[str]:
         if not (REPO_ROOT / "migena" / "NETWORK_SETUP.md").is_file():
             errors.append("Missing migena/NETWORK_SETUP.md, the note "
                           "behind Neville task 7 of 7")
+        if not (REPO_ROOT / "migena" / "MONEY_WITHDRAWAL.md").is_file():
+            errors.append("Missing migena/MONEY_WITHDRAWAL.md, the "
+                          "money guide behind Neville task 6 of 7")
         if '<section class="engineer-tasks"' not in hub_text:
             errors.append("migena/documentation.html has no section "
                           "owned by Neville")

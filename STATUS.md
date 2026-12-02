@@ -314,6 +314,24 @@ installation.
   `migena/documentation.html` was regenerated. Legal and patent
   check found no risk: first-party copy with nominative vendor
   names, plain product links and no affiliate tag.
+- **Money-withdrawal guide (`MONEY_WITHDRAWAL.md`)**: a
+  first-time-owner guide to the SumUp money flow, written from the
+  live dashboard on 2 December 2026 and SumUp's published help
+  pages: where takings land (next-day 7 AM payouts into the SumUp
+  Business Account, 365 days a year), what the receivable balance
+  and available money mean, how to finish identity verification
+  when SumUp blocks the Send money button, and the exact
+  click-path to send money from the Business Account to an
+  external bank account (Business Account → Send money →
+  One-time bank transfer → recipient → Confirm payment). It
+  records honestly that the Send money steps could not be walked
+  end to end because identity verification was still in review,
+  with £1,861.89 available and nothing waiting in the receivable
+  balance. Neville task 6 on `migena/documentation.html` now
+  names the verification block and points to the guide, and
+  `scripts/verify_site.py` checks the file exists. Legal and
+  patent check found no risk: first-party copy with nominative
+  use of SumUp screen labels and public help-page links.
 
 ---
 
@@ -433,12 +451,19 @@ indexes, business profiles, and external consensus across the web.
 ## Next (Migena installation)
 
 - [ ] **Neville's seven Migena tasks**: listed under "Tasks owned by
-  Neville" on `migena/documentation.html`. They are the printer routing
-  check, the Wi-Fi check, a written guide to printing the bill before
-  payment, modifiers printed under their items on tickets, staff names on
-  order tickets, a payout method for withdrawing cash from SumUp, and the
-  under-counter power and wired-network job (task 7 of 7). The payout
-  method needs the owner's decision; task 7 needs three parts ordered.
+  Neville" on `migena/documentation.html`. The Wi-Fi contention is
+  resolved as of 27 November 2026 (a Universal Serial Bus Type-C
+  (USB-C) Ethernet and Power Delivery (PD) dongle, Wi-Fi kept as
+  the fallback), so the Wi-Fi check card reads resolved and only
+  cable routing and labelling remain on task 7 if not yet tidied.
+  The payout method (task 6) is blocked on the owner's identity
+  verification, which SumUp still had in review on
+  2 December 2026; once it clears, `MONEY_WITHDRAWAL.md` in the
+  job file walks the owner through sending the Business Account
+  money to an external bank account, and the owner still needs to
+  decide which withdrawal method to use. The printer routing
+  check, the bill-before-payment guide, modifiers under items on
+  tickets, and staff names on order tickets remain to do.
 
 ## Blocked / Open Decisions
 
